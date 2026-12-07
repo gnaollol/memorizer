@@ -8,16 +8,57 @@
 </head>
 <body>
   <div class="editor">
-    <h1>Memorizer</h1>
+    <div class="editor-header">
+      <h1>Memorizer</h1>
+      <button class="button-38" id="sidebar-toggle" type="button" aria-controls="scratchpad-sidebar" aria-expanded="false">Reference</button>
+    </div>
     <label for="notes"></label>
     <textarea id="notes" class="notes" rows="50" cols="100" placeholder="Start writing from memory:"></textarea>
     <hr>
     <button class="button-38" type="button" onClick="document.getElementById('notes').value =''">Clear</button>
   </div>
 
+  <aside class="sidebar" id="scratchpad-sidebar" aria-labelledby="scratchpad-title" aria-hidden="true" inert>
+    <div class="sidebar-header">
+      <h2 id="scratchpad-title">Reference</h2>
+      <button class="button-38 sidebar-close" id="sidebar-close" type="button" aria-label="Close scratchpad">Close</button>
+    </div>
+    <label for="scratchpad-notes">Your notes</label>
+    <textarea id="scratchpad-notes" class="sidebar-notes" placeholder="Add your reference notes here..."></textarea>
+  </aside>
+
   <footer class="site-footer">
     <p>© 2026 Memorizer. All rights reserved.</p>
     
   </footer>
+  <script>
+    const sidebar = document.getElementById("scratchpad-sidebar");
+    const sidebarToggle = document.getElementById("sidebar-toggle");
+    const sidebarClose = document.getElementById("sidebar-close");
+    const scratchpadNotes = document.getElementById("scratchpad-notes");
+
+    function setSidebarOpen(isOpen) {
+      sidebar.classList.toggle("is-open", isOpen);
+      sidebar.setAttribute("aria-hidden", String(!isOpen));
+      sidebar.inert = !isOpen;
+      sidebarToggle.setAttribute("aria-expanded", String(isOpen));
+
+      if (isOpen) {
+        scratchpadNotes.focus();
+      } else {
+        sidebarToggle.focus();
+      }
+    }
+
+    sidebarToggle.addEventListener("click", () => {
+      setSidebarOpen(!sidebar.classList.contains("is-open"));
+    });
+    sidebarClose.addEventListener("click", () => setSidebarOpen(false));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && sidebar.classList.contains("is-open")) {
+        setSidebarOpen(false);
+      }
+    });
+  </script>
 </body>
 </html>
